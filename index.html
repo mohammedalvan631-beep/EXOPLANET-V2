@@ -1,0 +1,944 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXOPLANET | Space Research</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050816;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(#8ba5ff 1px, transparent 1px);
+    background-size: 90px 90px, 140px 140px;
+    opacity: .2;
+    pointer-events: none;
+    z-index: -1;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: rgba(5,8,22,.95);
+    border-bottom: 1px solid #25304a;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #91aaff;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #b7c1d9;
+    margin-left: 18px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #91aaff;
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(circle at center, #17234a, #050816 65%);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.tag {
+    color: #91aaff;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 80px);
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: #91aaff;
+}
+
+.hero p {
+    color: #abb6d0;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    background: #657ff0;
+    padding: 13px 25px;
+    border-radius: 7px;
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.btn:hover {
+    background: #8ba2ff;
+}
+
+section {
+    padding: 75px 7%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading h2 {
+    font-size: 34px;
+}
+
+.heading p {
+    color: #98a7c3;
+    margin-top: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 18px;
+}
+
+.stat, .card, .panel {
+    background: #101a30;
+    border: 1px solid #293957;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.stat h2 {
+    color: #91aaff;
+    font-size: 30px;
+}
+
+.stat p, .card p {
+    color: #aab7d0;
+    font-size: 14px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+input, select {
+    background: #111d35;
+    border: 1px solid #34466a;
+    color: white;
+    padding: 13px;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #91aaff;
+}
+
+.planet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.card {
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #91aaff;
+}
+
+.planet-icon {
+    font-size: 52px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #a4b8ff;
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin: 7px 0;
+    line-height: 1.5;
+}
+
+.card button {
+    background: #657ff0;
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.card button:hover {
+    background: #8ba2ff;
+}
+
+.panel {
+    max-width: 850px;
+    margin: auto;
+}
+
+.panel h3 {
+    color: #a4b8ff;
+    margin-bottom: 15px;
+}
+
+.panel p {
+    color: #b1bed4;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.panel input {
+    width: 100%;
+    margin: 12px 0;
+}
+
+.result {
+    color: #91aaff;
+    font-size: 24px;
+    margin-top: 15px;
+}
+
+.physics {
+    background: #0b1325;
+}
+
+.compare-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.compare-result {
+    margin-top: 20px;
+    color: #c1cced;
+    line-height: 2;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+}
+
+.quiz-options button {
+    background: #172541;
+    border: 1px solid #34466a;
+    color: white;
+    padding: 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.quiz-options button:hover {
+    background: #263d6a;
+}
+
+#quizResult {
+    margin-top: 20px;
+    color: #9db4ff;
+    font-weight: bold;
+}
+
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    background: #080d1b;
+    color: #8794b0;
+}
+
+footer a {
+    color: #9db4ff;
+}
+
+@media(max-width:650px) {
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .compare-controls {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">EXOPLANET.</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#explorer">Explorer</a>
+        <a href="#compare">Compare</a>
+        <a href="#physics">Physics</a>
+        <a href="#quiz">Quiz</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="tag">SPACE • SCIENCE • DISCOVERY</div>
+
+        <h1>
+            Discover the<br>
+            <span>Unknown Universe.</span>
+        </h1>
+
+        <p>
+            Explore planets beyond our solar system.
+            Investigate distant worlds, understand gravity,
+            and discover the physics behind our universe.
+        </p>
+
+        <a href="#explorer" class="btn">
+            Start Exploring →
+        </a>
+
+    </div>
+</section>
+
+<!-- STATISTICS -->
+
+<section>
+    <div class="heading">
+        <h2>Universe at a Glance</h2>
+        <p>Some fascinating facts about our cosmic neighbourhood.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2>8</h2>
+            <p>Solar System planets</p>
+        </div>
+
+        <div class="stat">
+            <h2>5000+</h2>
+            <p>Confirmed exoplanets (approximate)</p>
+        </div>
+
+        <div class="stat">
+            <h2>4.6B</h2>
+            <p>Years: approximate age of our Solar System</p>
+        </div>
+
+        <div class="stat">
+            <h2>1</h2>
+            <p>Known home of life: Earth</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PLANET EXPLORER -->
+
+<section id="explorer">
+
+    <div class="heading">
+        <h2>Exoplanet Explorer</h2>
+        <p>Search and explore fascinating distant worlds.</p>
+    </div>
+
+    <div class="controls">
+
+        <input
+            id="search"
+            type="text"
+            placeholder="Search a planet..."
+            oninput="filterPlanets()"
+        >
+
+        <select id="filter" onchange="filterPlanets()">
+            <option value="all">All types</option>
+            <option value="Super-Earth">Super-Earth</option>
+            <option value="Hot Jupiter">Hot Jupiter</option>
+            <option value="Gas Giant">Gas Giant</option>
+        </select>
+
+    </div>
+
+    <div class="planet-grid" id="planetGrid"></div>
+
+</section>
+
+<!-- PLANET COMPARISON -->
+
+<section id="compare" class="physics">
+
+    <div class="heading">
+        <h2>Planet Comparison</h2>
+        <p>Compare the orbital periods of two planets.</p>
+    </div>
+
+    <div class="panel">
+
+        <h3>Select two planets</h3>
+
+        <div class="compare-controls">
+
+            <select id="planetOne"></select>
+
+            <select id="planetTwo"></select>
+
+        </div>
+
+        <button class="btn" onclick="comparePlanets()">
+            Compare Planets
+        </button>
+
+        <div class="compare-result" id="compareResult">
+            Choose two planets to begin.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PHYSICS LAB -->
+
+<section id="physics">
+
+    <div class="heading">
+        <h2>Physics Laboratory</h2>
+        <p>Investigate planetary motion using Kepler's laws.</p>
+    </div>
+
+    <div class="panel">
+
+        <h3>Kepler's Third Law</h3>
+
+        <p>
+            The square of a planet's orbital period is
+            proportional to the cube of its average orbital
+            distance from its star.
+        </p>
+
+        <h2 style="text-align:center;color:#91aaff">
+            T² = a³
+        </h2>
+
+        <p>Set the orbital distance (AU):</p>
+
+        <input
+            type="range"
+            id="distance"
+            min="0.1"
+            max="10"
+            step="0.1"
+            value="1"
+            oninput="calculate()"
+        >
+
+        <p>
+            Distance:
+            <strong id="distanceValue">1 AU</strong>
+        </p>
+
+        <p>Calculated orbital period:</p>
+
+        <div class="result" id="period">
+            1 Earth year
+        </div>
+
+        <p style="font-size:12px">
+            Simplified model for planets orbiting a Sun-like star.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- RESEARCH -->
+
+<section id="research">
+
+    <div class="heading">
+        <h2>Research Centre</h2>
+        <p>Learn the science behind astronomical discoveries.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Transit Method</h3>
+            <p>
+                Detect planets by observing a small decrease
+                in the brightness of their host star.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Radial Velocity</h3>
+            <p>
+                Detect the gravitational influence of an
+                orbiting planet through its star's motion.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Gravitational Physics</h3>
+            <p>
+                Explore the force that governs planetary
+                motion and orbital systems.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz" class="physics">
+
+    <div class="heading">
+        <h2>Test Your Space Knowledge</h2>
+        <p>Let's see how much you know about astronomy!</p>
+    </div>
+
+    <div class="panel">
+
+        <h3 id="question">Which planet is closest to the Sun?</h3>
+
+        <div class="quiz-options" id="options"></div>
+
+        <p id="quizResult"></p>
+
+        <button class="btn" onclick="nextQuestion()">
+            Next Question →
+        </button>
+
+        <p id="score"></p>
+
+    </div>
+
+</section>
+
+<!-- SOURCES -->
+
+<section>
+    <div class="heading">
+        <h2>Scientific Resources</h2>
+        <p>Explore real astronomical research and observations.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>NASA Exoplanets</h3>
+            <p>Learn about planets outside our Solar System.</p>
+            <a href="https://science.nasa.gov/exoplanets/"
+               target="_blank" rel="noopener">Explore NASA →</a>
+        </div>
+
+        <div class="card">
+            <h3>NASA Data Archive</h3>
+            <p>Explore scientific exoplanet observations.</p>
+            <a href="https://exoplanetarchive.ipac.caltech.edu/"
+               target="_blank" rel="noopener">Explore Data →</a>
+        </div>
+
+        <div class="card">
+            <h3>ESA Science</h3>
+            <p>Discover astronomy and space research.</p>
+            <a href="https://www.esa.int/Science_Exploration"
+               target="_blank" rel="noopener">Explore ESA →</a>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <h2>EXOPLANET.</h2>
+    <p>Exploring worlds beyond our imagination.</p>
+    <p>Student Space Research Project | 2026</p>
+    <p>Built with curiosity and science.</p>
+</footer>
+
+<script>
+
+// SAMPLE PLANET DATA
+// These are illustrative records, not live NASA results.
+
+const planets = [
+
+    {
+        name: "Proxima Centauri b",
+        type: "Super-Earth",
+        icon: "🌍",
+        distance: "4.24 light-years",
+        period: 11.2,
+        description: "An exoplanet orbiting the nearest known star to our Sun."
+    },
+
+    {
+        name: "51 Pegasi b",
+        type: "Hot Jupiter",
+        icon: "🪐",
+        distance: "50 light-years (approx.)",
+        period: 4.23,
+        description: "A famous early discovery around a Sun-like star."
+    },
+
+    {
+        name: "Kepler-22b",
+        type: "Super-Earth",
+        icon: "🔵",
+        distance: "600 light-years (approx.)",
+        period: 289.9,
+        description: "A planet discovered in its star's habitable zone."
+    },
+
+    {
+        name: "WASP-12b",
+        type: "Hot Jupiter",
+        icon: "🔥",
+        distance: "1,400 light-years (approx.)",
+        period: 1.09,
+        description: "An extremely hot gas giant orbiting close to its star."
+    },
+
+    {
+        name: "HD 209458 b",
+        type: "Gas Giant",
+        icon: "🟠",
+        distance: "159 light-years (approx.)",
+        period: 3.52,
+        description: "A well-studied transiting exoplanet."
+    },
+
+    {
+        name: "Kepler-452b",
+        type: "Super-Earth",
+        icon: "🌎",
+        distance: "1,400 light-years (approx.)",
+        period: 384.8,
+        description: "A planet orbiting a star similar to our Sun."
+    }
+
+];
+
+// PLANET DISPLAY
+
+function displayPlanets(data) {
+
+    const grid = document.getElementById("planetGrid");
+
+    grid.innerHTML = "";
+
+    if (!data.length) {
+        grid.textContent = "No planets found.";
+        return;
+    }
+
+    data.forEach(planet => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const icon = document.createElement("div");
+        icon.className = "planet-icon";
+        icon.textContent = planet.icon;
+
+        const title = document.createElement("h3");
+        title.textContent = planet.name;
+
+        const type = document.createElement("p");
+        type.textContent = "Type: " + planet.type;
+
+        const distance = document.createElement("p");
+        distance.textContent = "Distance: " + planet.distance;
+
+        const period = document.createElement("p");
+        period.textContent = "Orbital period: " + planet.period + " days";
+
+        const description = document.createElement("p");
+        description.textContent = planet.description;
+
+        card.append(icon, title, type, distance, period, description);
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+// SEARCH AND FILTER
+
+function filterPlanets() {
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const type = document.getElementById("filter").value;
+
+    const filtered = planets.filter(planet => {
+
+        return (
+            planet.name.toLowerCase().includes(search) &&
+            (type === "all" || planet.type === type)
+        );
+
+    });
+
+    displayPlanets(filtered);
+
+}
+
+// COMPARISON
+
+function populateSelectors() {
+
+    const first = document.getElementById("planetOne");
+    const second = document.getElementById("planetTwo");
+
+    planets.forEach((planet, index) => {
+
+        const option1 = document.createElement("option");
+        option1.value = index;
+        option1.textContent = planet.name;
+
+        const option2 = option1.cloneNode(true);
+
+        first.appendChild(option1);
+        second.appendChild(option2);
+
+    });
+
+    second.selectedIndex = 1;
+
+}
+
+function comparePlanets() {
+
+    const p1 = planets[document.getElementById("planetOne").value];
+    const p2 = planets[document.getElementById("planetTwo").value];
+
+    const difference = Math.abs(p1.period - p2.period);
+
+    document.getElementById("compareResult").textContent =
+        p1.name + ": " + p1.period + " days | " +
+        p2.name + ": " + p2.period + " days | " +
+        "Difference: " + difference.toFixed(2) + " days";
+
+}
+
+// KEPLER CALCULATOR
+
+function calculate() {
+
+    const a = Number(document.getElementById("distance").value);
+
+    const T = Math.pow(a, 1.5);
+
+    document.getElementById("distanceValue").textContent =
+        a.toFixed(1) + " AU";
+
+    document.getElementById("period").textContent =
+        T.toFixed(2) + " Earth years";
+
+}
+
+// QUIZ
+
+const questions = [
+
+    {
+        question: "Which planet is closest to the Sun?",
+        options: ["Earth", "Mercury", "Mars", "Jupiter"],
+        answer: "Mercury"
+    },
+
+    {
+        question: "What force keeps planets in orbit?",
+        options: ["Friction", "Magnetism", "Gravity", "Sound"],
+        answer: "Gravity"
+    },
+
+    {
+        question: "What does an exoplanet mean?",
+        options: [
+            "A planet outside our Solar System",
+            "A moon",
+            "A comet",
+            "A star"
+        ],
+        answer: "A planet outside our Solar System"
+    },
+
+    {
+        question: "Which law relates orbital period and distance?",
+        options: [
+            "Newton's First Law",
+            "Kepler's Third Law",
+            "Ohm's Law",
+            "Boyle's Law"
+        ],
+        answer: "Kepler's Third Law"
+    }
+
+];
+
+let currentQuestion = 0;
+let points = 0;
+let answered = false;
+
+function showQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("quizResult").textContent = "";
+
+    const options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    q.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.textContent = option;
+
+        button.onclick = () => checkAnswer(option);
+
+        options.appendChild(button);
+
+    });
+
+    document.getElementById("score").textContent =
+        "Score: " + points + " / " + questions.length;
+
+}
+
+function checkAnswer(selected) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[currentQuestion].answer;
+
+    if (selected === correct) {
+
+        points++;
+
+        document.getElementById("quizResult").textContent =
+            "Correct! Excellent work.";
+
+    } else {
+
+        document.getElementById("quizResult").textContent =
+            "Not quite! Correct answer: " + correct;
+
+    }
+
+    document.getElementById("score").textContent =
+        "Score: " + points + " / " + questions.length;
+
+}
+
+function nextQuestion() {
+
+    if (currentQuestion === questions.length - 1) {
+
+        document.getElementById("question").textContent =
+            "Quiz completed!";
+
+        document.getElementById("options").innerHTML = "";
+
+        document.getElementById("quizResult").textContent =
+            "Your final score: " + points + " / " + questions.length;
+
+        return;
+
+    }
+
+    currentQuestion++;
+
+    showQuestion();
+
+}
+
+// INITIALIZE
+
+displayPlanets(planets);
+populateSelectors();
+calculate();
+showQuestion();
+
+</script>
+
+</body>
+</html>
